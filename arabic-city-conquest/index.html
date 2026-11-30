@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مَدِينَةُ الْعَرَبِيَّةِ — Arabic City Conquest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Setup Screen -->
+  <div id="setup-screen" class="overlay-screen active">
+    <div class="setup-card">
+      <div class="badge-pill">Inovasi Media Pembelajaran Bahasa Arab</div>
+      <h1 class="arabic-title">مَدِينَةُ الْعَرَبِيَّةِ</h1>
+      <h2 class="sub-title">Arabic City Conquest — Edisi Monopoli Edukasi</h2>
+      <p class="desc">
+        Kuasai kompleks <strong>A–F</strong> (<em>Mufradat, Nahwu, Shorof, Qira'ah, Hiwar, Tarjamah</em>) dengan menjawab soal Bahasa Arab, kumpulkan sewa dari lawan, dan raih kekayaan terbanyak!
+      </p>
+
+      <div class="setup-grid">
+        <div class="setup-group">
+          <label for="player-count">Jumlah Pemain / Tim:</label>
+          <select id="player-count">
+            <option value="2">2 Pemain / Tim</option>
+            <option value="3">3 Pemain / Tim</option>
+            <option value="4" selected>4 Pemain / Tim</option>
+          </select>
+        </div>
+        <div class="setup-group">
+          <label for="start-money">Modal Awal (Dinar):</label>
+          <select id="start-money">
+            <option value="1200">1.200 Dinar (Cepat)</option>
+            <option value="1500" selected>1.500 Dinar (Standar)</option>
+            <option value="2000">2.000 Dinar (Santai)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="player-names-container" class="player-names-grid"></div>
+
+      <button id="start-game-btn" class="btn-primary btn-large">Mulai Permainan ▶</button>
+    </div>
+  </div>
+
+  <!-- Main Game Container -->
+  <div id="game-container" class="game-layout hidden">
+    <!-- Left Sidebar: Players & Controls -->
+    <aside class="sidebar">
+      <div class="brand-header">
+        <span class="arabic-logo">مَدِينَةُ الْعَرَبِيَّةِ</span>
+        <button id="btn-rules" class="btn-icon" title="Aturan Main">?</button>
+      </div>
+
+      <div id="players-panel" class="players-panel"></div>
+
+      <div class="dice-box">
+        <div id="turn-indicator" class="turn-indicator">Giliran: Tim 1</div>
+        <div class="dice-display">
+          <div id="die-1" class="die">⚀</div>
+        </div>
+        <button id="roll-dice-btn" class="btn-primary btn-roll">🎲 Lempar Dadu</button>
+        <button id="end-game-btn" class="btn-secondary btn-small">Akhiri & Hitung Pemenang</button>
+      </div>
+
+      <div class="log-box">
+        <div class="log-title">Riwayat Langkah</div>
+        <ul id="game-log" class="game-log"></ul>
+      </div>
+    </aside>
+
+    <!-- Center Board -->
+    <main class="board-wrapper">
+      <div id="board" class="monopoly-board">
+        <!-- Center Hub -->
+        <div class="board-center">
+          <div class="center-ornament">❖</div>
+          <h2 class="center-arabic">مَدِينَةُ الْعَرَبِيَّةِ</h2>
+          <p class="center-sub">Arabic City Conquest</p>
+          <div class="complex-legend">
+            <span class="leg-item"><i style="background:#ef4444"></i>A: Mufradat</span>
+            <span class="leg-item"><i style="background:#f97316"></i>B: Nahwu</span>
+            <span class="leg-item"><i style="background:#eab308"></i>C: Shorof</span>
+            <span class="leg-item"><i style="background:#22c55e"></i>D: Qira'ah</span>
+            <span class="leg-item"><i style="background:#3b82f6"></i>E: Hiwar</span>
+            <span class="leg-item"><i style="background:#a855f7"></i>F: Tarjamah</span>
+          </div>
+          <div class="center-cards-deco">
+            <div class="deco-card furshah-deco">
+              <span>فُرْصَةٌ</span>
+              <small>Kesempatan</small>
+            </div>
+            <div class="deco-card shunduq-deco">
+              <span>صُنْدُوقُ الْخَيْرِ</span>
+              <small>Dana Umum</small>
+            </div>
+          </div>
+        </div>
+        <!-- 24 Tiles injected by JS -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Quiz Modal -->
+  <div id="quiz-modal" class="modal hidden">
+    <div class="modal-card quiz-card">
+      <div class="modal-header">
+        <span id="quiz-complex-badge" class="complex-badge">Kompleks A • Mufradat</span>
+        <span id="quiz-price-badge" class="price-badge">Harga: 200 Dinar</span>
+      </div>
+      <h3 id="quiz-tile-name" class="tile-modal-title">Kompleks A1 — Al-Maktabah</h3>
+      <p class="quiz-instruction">Jawab pertanyaan Bahasa Arab berikut dengan benar untuk membeli tanah ini!</p>
+      <div id="quiz-question" class="arabic-question">...</div>
+      <div id="quiz-options" class="options-grid"></div>
+      <div id="quiz-feedback" class="quiz-feedback hidden"></div>
+      <div class="modal-footer">
+        <button id="quiz-skip-btn" class="btn-secondary">Lewati (Tidak Membeli)</button>
+        <button id="quiz-continue-btn" class="btn-primary hidden">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Event / Rent / Card Modal -->
+  <div id="event-modal" class="modal hidden">
+    <div class="modal-card event-card">
+      <div id="event-icon" class="event-icon">📜</div>
+      <h3 id="event-title-ar" class="arabic-event-title">فُرْصَةٌ</h3>
+      <h4 id="event-title-id" class="event-title">Kartu Kesempatan</h4>
+      <p id="event-desc" class="event-desc">...</p>
+      <div id="event-amount" class="event-amount">+150 Dinar</div>
+      <button id="event-ok-btn" class="btn-primary">Oke, Lanjut</button>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div id="rules-modal" class="modal hidden">
+    <div class="modal-card rules-card">
+      <h3>📖 Aturan Permainan</h3>
+      <ul class="rules-list">
+        <li><strong>Dadu 1 Buah (1–6):</strong> Pas untuk papan 24 petak agar setiap kompleks A–F sering terinjak dan soal cepat teruji.</li>
+        <li><strong>Beli Tanah:</strong> Jika berhenti di tanah kosong, jawab 1 soal Bahasa Arab. Jika <strong>Benar</strong>, tanah otomatis terbeli sesuai harganya. Jika <strong>Salah</strong>, gagal membeli.</li>
+        <li><strong>Bayar Sewa & Monopoli Kompleks:</strong> Jika berhenti di tanah lawan, pemain wajib membayar sewa. Jika lawan sudah menguasai <strong>3 tanah dalam 1 kompleks yang sama</strong>, biaya sewa menjadi <strong>2x lipat</strong>!</li>
+        <li><strong>Lewat Start (البِدَايَة):</strong> Setiap melewati atau berhenti di Start, pemain mendapat tambahan <strong>+200 Dinar</strong>.</li>
+        <li><strong>فُرْصَةٌ (Furshah) & صُنْدُوقُ الْخَيْرِ (Shunduqul Khair):</strong> Kartu aksi acak berisi bonus Dinar, denda, atau perpindahan posisi.</li>
+      </ul>
+      <button id="close-rules-btn" class="btn-primary">Tutup</button>
+    </div>
+  </div>
+
+  <!-- Winner Modal -->
+  <div id="winner-modal" class="modal hidden">
+    <div class="modal-card winner-card">
+      <div class="event-icon">🏆</div>
+      <h2 class="arabic-event-title">مَبْرُوكٌ!</h2>
+      <h3>Hasil Akhir Permainan</h3>
+      <p class="desc">Total kekayaan dihitung dari saldo Dinar + nilai aset tanah yang dikuasai.</p>
+      <div id="leaderboard" class="leaderboard"></div>
+      <button onclick="location.reload()" class="btn-primary">Main Lagi</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
